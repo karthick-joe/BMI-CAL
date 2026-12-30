@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Vital — BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Vital home"><span class="brand-mark">V</span><span>vital<span class="brand-dot">.</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-page="calculator"><span>⌗</span> Calculator</button>
+        <button class="nav-link" data-page="history"><span>◷</span> History</button>
+        <button class="nav-link" data-page="info"><span>ⓘ</span> About BMI</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="offline"><i></i> Works offline</div><small>CAPSTONE PROJECT · 2026</small></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">HEALTH & WELLNESS TOOL</p><h1 id="page-title">BMI Calculator</h1></div><span class="local-tag">● Data stays on this device</span></header>
+
+      <section id="calculator-page" class="page active-page">
+        <div class="intro"><div><h2>Understand your numbers.</h2><p>Enter your measurements to calculate a Body Mass Index (BMI) estimate.</p></div><div class="unit-switch" role="group" aria-label="Measurement units"><button class="unit-btn active" data-unit="metric">Metric</button><button class="unit-btn" data-unit="imperial">Imperial</button></div></div>
+        <div class="content-grid">
+          <section class="panel input-panel">
+            <div class="panel-heading"><div><span class="step">01 / INPUT</span><h3>Your measurements</h3></div><span class="panel-icon">＋</span></div>
+            <form id="bmi-form" novalidate>
+              <div class="field-row">
+                <label id="height-label" for="height">Height <span>cm</span></label>
+                <div class="height-metric"><input id="height" type="number" min="50" max="250" step="0.1" placeholder="e.g. 172" required></div>
+                <div class="height-imperial hidden"><input id="feet" type="number" min="1" max="8" step="1" placeholder="ft"><input id="inches" type="number" min="0" max="11.9" step="0.1" placeholder="in"></div>
+              </div>
+              <div class="field-row"><label for="weight" id="weight-label">Weight <span>kg</span></label><input id="weight" type="number" min="10" max="300" step="0.1" placeholder="e.g. 68" required></div>
+              <div class="field-row two-col"><div><label for="age">Age <span>optional</span></label><input id="age" type="number" min="1" max="120" placeholder="Years"></div><div><label for="sex">Sex <span>optional</span></label><select id="sex"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select></div></div>
+              <div class="extra-title"><span>OPTIONAL MEASUREMENTS</span><span>For Navy estimate</span></div>
+              <div class="field-row two-col"><div><label for="waist">Waist <span>cm</span></label><input id="waist" type="number" min="1" step="0.1" placeholder="Waist"></div><div><label for="neck">Neck <span>cm</span></label><input id="neck" type="number" min="1" step="0.1" placeholder="Neck"></div></div>
+              <div class="field-row" id="hip-wrap"><label for="hip">Hip <span>cm · required for female Navy formula</span></label><input id="hip" type="number" min="1" step="0.1" placeholder="Hip circumference"></div>
+              <p class="hint">Body-fat estimate is optional and only shown when all required measurements are entered.</p>
+              <div id="form-error" class="error" role="alert" aria-live="polite"></div>
+              <button class="primary-btn" type="submit">Calculate BMI <span>→</span></button>
+            </form>
+          </section>
+
+          <section class="panel result-panel" aria-live="polite">
+            <div class="panel-heading"><div><span class="step">02 / RESULT</span><h3>Your result</h3></div><span class="result-status" id="result-status">AWAITING INPUT</span></div>
+            <div id="empty-state" class="empty-state"><div class="empty-orbit">◎</div><h3>Your result will appear here</h3><p>Enter your height and weight, then select Calculate BMI.</p></div>
+            <div id="result-content" class="hidden">
+              <div class="bmi-number"><div><span class="muted-label">YOUR BMI</span><div><strong id="bmi-value">—</strong><span class="bmi-unit">kg/m²</span></div></div><span class="category-pill" id="category-pill">Normal</span></div>
+              <div class="gauge-wrap"><svg id="bmi-gauge" viewBox="0 0 360 205" role="img" aria-label="BMI category gauge"><path d="M 35 170 A 145 145 0 0 1 325 170" class="gauge-track"/><path d="M 35 170 A 145 145 0 0 1 325 170" id="gauge-progress" class="gauge-progress"/><line id="gauge-marker" x1="180" y1="170" x2="180" y2="35" class="gauge-marker"/><circle cx="180" cy="170" r="7" class="gauge-center"/></svg><div class="gauge-labels"><span>12</span><span>18.5</span><span>25</span><span>30</span><span>42+</span></div><div class="gauge-legend"><span><i class="blue"></i>Low</span><span><i class="green"></i>Normal</span><span><i class="orange"></i>High</span><span><i class="red"></i>Very high</span></div></div>
+              <p class="result-explanation" id="result-explanation"></p>
+              <div class="metric-cards"><div class="metric-card"><span>HEALTHY WEIGHT RANGE*</span><strong id="healthy-range">—</strong><small>Reference range for entered height</small></div><div class="metric-card"><span>DEVINE REFERENCE*</span><strong id="devine-value">—</strong><small>Adult formula estimate · not a target</small></div><div class="metric-card"><span>NAVY BODY-FAT*</span><strong id="bodyfat-value">—</strong><small id="bodyfat-note">Add required measurements</small></div></div>
+              <p class="disclaimer"><b>Important:</b> BMI is a screening tool, not a diagnosis. It does not account for muscle mass, age or pregnancy. Adult BMI categories are not suitable for people under 18. Speak with a qualified health professional for individual interpretation.</p>
+              <button id="save-entry" class="secondary-btn">＋ Save this entry</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="history-page" class="page">
+        <div class="section-intro"><div><h2>Your measurement history</h2><p>Saved entries are stored locally in this browser.</p></div><button id="clear-history" class="text-btn">Clear history</button></div>
+        <div class="panel chart-panel"><div class="panel-heading"><div><span class="step">YOUR PROGRESS</span><h3>BMI trend</h3></div><span id="trend-delta" class="delta">No data yet</span></div><div id="chart-empty" class="empty-chart">Save at least two entries to see your trend line.</div><svg id="history-chart" viewBox="0 0 700 230" role="img" aria-label="Saved BMI trend line" class="hidden"></svg></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><span class="step">SAVED RECORDS</span><h3>Recent entries</h3></div><span id="entry-count" class="count">0 ENTRIES</span></div><div id="history-list" class="history-list"><p class="empty-chart">No saved entries yet.</p></div></div>
+      </section>
+
+      <section id="info-page" class="page">
+        <div class="section-intro"><div><h2>About BMI</h2><p>How the calculation works, and where its limits are.</p></div></div>
+        <div class="info-grid">
+          <article class="panel info-card"><span class="step">01 / FORMULA</span><h3>How BMI is calculated</h3><p>BMI compares a person's weight with their height. It is a simple screening measurement.</p><div class="formula">BMI = weight (kg) ÷ height (m)²</div><p>For imperial units, the formula is BMI = 703 × weight (lb) ÷ height (in)². The factor 703 converts the imperial measurements to the metric BMI scale.</p></article>
+          <article class="panel info-card"><span class="step">02 / CATEGORIES</span><h3>Adult BMI categories</h3><ul class="category-list"><li><i class="blue"></i> Underweight: below 18.5</li><li><i class="green"></i> Normal range: 18.5–24.9</li><li><i class="orange"></i> Overweight: 25.0–29.9</li><li><i class="red"></i> Obesity: 30.0 or higher</li></ul><p>These categories are general adult screening ranges, not a personal health assessment.</p></article>
+          <article class="panel info-card"><span class="step">03 / LIMITATIONS</span><h3>What BMI cannot tell you</h3><p>BMI does not directly measure body fat or distinguish muscle from fat. It does not account for age-related differences, pregnancy, or every factor that affects health.</p><p>For children and teenagers, BMI is interpreted using age- and sex-specific growth charts rather than adult category cut-offs.</p></article>
+          <article class="panel info-card"><span class="step">04 / PRIVACY</span><h3>Your data stays on this device</h3><p>This project uses browser LocalStorage. Saved records are not sent to a server. Clearing browser data may remove saved entries.</p><div class="formula small-formula">Storage keys: bmi:entries · bmi:units</div></article>
+        </div>
+        <p class="disclaimer info-disclaimer"><b>Disclaimer:</b> This application is an educational project. BMI is a screening tool, not a diagnosis or medical advice. Estimates such as the Devine formula and Navy body-fat method have limitations and should not be treated as ideal targets. Consult a qualified health professional for health concerns.</p>
+      </section>
+      <footer>VITAL BMI CALCULATOR <span>Built with HTML · CSS · JavaScript</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
